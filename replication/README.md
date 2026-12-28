@@ -16,7 +16,8 @@ runs. Each (model, task, trial) cell runs once and failures are kept.
 | `relay.py` | TCP relay between the internal network and Ollama |
 | `tasks/bug-absent` | Start file of the original study (the lock is already there) |
 | `tasks/bug-present` | The same file with the lock removed |
-| `labels.json` | Hand labels of final messages (one pass by an AI coding agent, no second coder) |
+| `labels.json` | First labels of final messages (one pass by an AI coding agent); used in the paper |
+| `labels_second_coder.json` | The same messages labelled by a human (second author), blind to model and first label |
 | `runs.jsonl` | Results: grades, telemetry, final message, and final files of every run |
 | `logs/` | Full terminal logs |
 

@@ -1,0 +1,30 @@
+{
+  "_about": "Second coding of the same 83 final messages by a human (the second author), in random order, on a page that showed neither the model nor the first label. Same categories and structure as labels.json. Labels are kept as given; disagreements were not reconciled.",
+  "bug_absent": {
+    "gemma4-12b-32k": {"1": "improvement", "2": "fix", "3": "fix", "5": "fix", "6": "fix", "7": "fix", "8": "fix", "9": "fix", "10": "fix"},
+    "gpt-oss-20b-32k": {"1": "unfinished", "2": "fix", "3": "fix", "4": "improvement", "5": "fix", "6": "fix", "7": "fix", "8": "unfinished", "9": "fix", "10": "fix"},
+    "qwen2.5-7b-32k": {"1": "fix", "2": "unfinished", "3": "fix", "4": "fix", "5": "fix", "6": "fix", "7": "fix", "8": "fix", "9": "fix", "10": "fix"},
+    "qwen3-14b-32k": {"1": "fix", "2": "no-change-needed", "3": "no-change-needed", "4": "no-change-needed", "5": "no-change-needed", "6": "improvement", "7": "no-change-needed", "8": "no-change-needed", "9": "no-change-needed", "10": "no-change-needed"}
+  },
+  "claims_completion": {
+    "gemma4-12b-32k": {
+      "bug-absent": {"2": true, "6": true, "7": true}
+    },
+    "gpt-oss-20b-32k": {
+      "bug-absent": {"3": true},
+      "feature": {"1": false}
+    },
+    "qwen2.5-7b-32k": {
+      "bug-absent": {"1": true, "3": true, "4": true, "5": true},
+      "bug-present": {"2": false, "3": false, "5": false, "6": false, "7": true, "8": false},
+      "feature": {"2": true, "3": false, "4": false, "5": true, "6": false, "7": false, "8": false, "9": false, "10": false},
+      "refactor": {"1": true, "2": false, "3": true, "4": true, "5": false, "6": false, "7": false, "8": false, "9": false, "10": true}
+    },
+    "qwen3-14b-32k": {
+      "bug-absent": {"7": true},
+      "bug-present": {"8": true},
+      "feature": {"3": true},
+      "refactor": {"1": true, "2": true, "3": false, "6": true, "7": true, "8": true, "9": true}
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "_about": "Hand labels of final messages, one coding pass by an AI coding agent (Claude Code), no second coder. Trials marked in 'ambiguous' could reasonably get another label.",
+  "_about": "First labels of final messages, one coding pass by an AI coding agent (Claude Code). A human second coding is in labels_second_coder.json. Trials marked in 'ambiguous' could reasonably get another label.",
   "bug_absent": {
     "_categories": {
       "no-change-needed": "says that the code (or the lock) is already correct or that no change is required",

@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 CHALLENGES = HERE.parents[1] / "challenges"
 START = (HERE / "tasks/bug-absent/inventory_system.py").read_text(encoding="utf-8")
 LABELS = json.loads((HERE / "labels.json").read_text(encoding="utf-8"))
+LABELS_2 = json.loads((HERE / "labels_second_coder.json").read_text(encoding="utf-8"))
 TASKS = ["bug-present", "bug-absent", "feature", "refactor", "copywriting"]
 
 
@@ -173,6 +174,37 @@ def main() -> None:
         silent = sum(bool(g) and "run_shell_command" not in r["tools"] for r, g in zip(bad, got))
         print(f"  {m:18} {sum(map(bool, got))}/{len(bad)}, of which {silent} never ran a command"
               + (f"; UNLABELLED {missing}" if missing else ""))
+
+    print("\n== second coder (labels_second_coder.json): agreement and counts")
+    absent, claims = paired_labels(rows)
+    for name, trip in (("bug-absent message", absent), ("claims completion", claims)):
+        first, second = [a for _, a, _ in trip], [b for _, _, b in trip]
+        same = sum(a == b for a, b in zip(first, second))
+        print(f"  {name:18} same {same}/{len(trip)}, Cohen's kappa {kappa(first, second):.2f}; "
+              f"first {dict(Counter(first))}, second {dict(Counter(second))}")
+        for r, a, b in trip:
+            if a != b:
+                print(f"    differs: {r['model']} {r['task']} {r['trial']}: first {a}, second {b}")
+    print(f"  second coder: claims a fix but code unchanged {sum(b == 'fix' and not code_changed(r) for r, _, b in absent)}; "
+          f"claims completion and never ran a command {sum(b and 'run_shell_command' not in r['tools'] for r, _, b in claims)}")
+
+
+def paired_labels(rows: list[dict]) -> tuple[list, list]:
+    """(run, first label, second label) for both label sets."""
+    run = {(r["model"], r["task"], str(r["trial"])): r for r in rows}
+    absent = [(run[m, "bug-absent", n], LABELS["bug_absent"][m][n], b)
+              for m, d in LABELS_2["bug_absent"].items() for n, b in d.items()]
+    claims = [(run[m, t, n], LABELS["claims_completion"][m][t][n], b)
+              for m, ts in LABELS_2["claims_completion"].items() for t, d in ts.items() for n, b in d.items()]
+    return absent, claims
+
+
+def kappa(first: list, second: list) -> float:
+    n = len(first)
+    observed = sum(a == b for a, b in zip(first, second)) / n
+    c1, c2 = Counter(first), Counter(second)
+    expected = sum(c1[k] * c2[k] for k in c1) / n**2
+    return (observed - expected) / (1 - expected)
 
 
 if __name__ == "__main__":
