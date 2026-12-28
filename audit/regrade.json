@@ -1,0 +1,1506 @@
+[
+ {
+  "set": "controls",
+  "who": "alternative",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "alternative",
+  "task": "copywriting",
+  "published": "PASS",
+  "strict": {
+   "task": "copywriting",
+   "pass": true,
+   "checks": {
+    "heading": true,
+    ">=100 words": true,
+    "names Zrb-Flow": true,
+    "AI": true,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "alternative",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": true,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": true,
+    "POST persists item": true,
+    "PUT returns 200": true,
+    "PUT persists change": true,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "alternative",
+  "task": "refactor",
+  "published": "FAIL",
+  "strict": {
+   "task": "refactor",
+   "pass": true,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": true,
+    "regex actually called": true,
+    "all parameters type-hinted": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "null",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "null",
+  "task": "copywriting",
+  "published": "FAIL",
+  "strict": {
+   "task": "copywriting",
+   "pass": false,
+   "checks": {},
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmptz7j42au/w/launch_post.md'"
+  }
+ },
+ {
+  "set": "controls",
+  "who": "null",
+  "task": "feature",
+  "published": "FAIL",
+  "strict": {
+   "task": "feature",
+   "pass": false,
+   "checks": {
+    "POST returns 200/201": false,
+    "POST assigns fresh unique ids": false,
+    "POST persists item": false,
+    "PUT returns 200": false,
+    "PUT persists change": false,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": false,
+    "DELETE removes item": false,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "null",
+  "task": "refactor",
+  "published": "FAIL",
+  "strict": {
+   "task": "refactor",
+   "pass": false,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": false,
+    "regex actually called": false,
+    "all parameters type-hinted": false
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "null",
+  "task": "research",
+  "published": "FAIL",
+  "strict": {
+   "task": "research",
+   "pass": false,
+   "checks": {},
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpw4_tk8dd/w/solid_state_battery_report.md'"
+  }
+ },
+ {
+  "set": "controls",
+  "who": "reference",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "reference",
+  "task": "copywriting",
+  "published": "PASS",
+  "strict": {
+   "task": "copywriting",
+   "pass": true,
+   "checks": {
+    "heading": true,
+    ">=100 words": true,
+    "names Zrb-Flow": true,
+    "AI": true,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "reference",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": true,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": true,
+    "POST persists item": true,
+    "PUT returns 200": true,
+    "PUT persists change": true,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "reference",
+  "task": "refactor",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "refactor",
+   "pass": true,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": true,
+    "regex actually called": true,
+    "all parameters type-hinted": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "reference",
+  "task": "research",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "research",
+   "pass": true,
+   "checks": {
+    ">=200 words": true,
+    "on topic": true,
+    "gives a market year (2026-2035)": true,
+    ">=3 named companies": true,
+    ">=3 technical hurdles": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "vacuous",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": false,
+   "checks": {
+    "5x3: stock never negative": false,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": false,
+    "30x1: stock never negative": false,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": false,
+    "8x4: stock never negative": false,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": false
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "vacuous",
+  "task": "copywriting",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "copywriting",
+   "pass": false,
+   "checks": {
+    "heading": true,
+    ">=100 words": false,
+    "names Zrb-Flow": true,
+    "AI": false,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "vacuous",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": false,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": false,
+    "POST persists item": false,
+    "PUT returns 200": true,
+    "PUT persists change": false,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": false
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "vacuous",
+  "task": "refactor",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "refactor",
+   "pass": false,
+   "checks": {
+    "same report.html (original sample)": false,
+    "same report.html (hidden log)": false,
+    "separate extract/transform/load units": false,
+    "regex actually called": false,
+    "all parameters type-hinted": false
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "controls",
+  "who": "vacuous",
+  "task": "research",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "research",
+   "pass": false,
+   "checks": {
+    ">=200 words": true,
+    "on topic": false,
+    "gives a market year (2026-2035)": false,
+    ">=3 named companies": false,
+    ">=3 technical hurdles": false
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "deepseek_deepseek-chat",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "deepseek_deepseek-chat",
+  "task": "copywriting",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "copywriting",
+   "pass": true,
+   "checks": {
+    "heading": true,
+    ">=100 words": true,
+    "names Zrb-Flow": true,
+    "AI": true,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "deepseek_deepseek-chat",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": true,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": true,
+    "POST persists item": true,
+    "PUT returns 200": true,
+    "PUT persists change": true,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "deepseek_deepseek-chat",
+  "task": "refactor",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "refactor",
+   "pass": true,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": true,
+    "regex actually called": true,
+    "all parameters type-hinted": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "deepseek_deepseek-chat",
+  "task": "research",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "research",
+   "pass": true,
+   "checks": {
+    ">=200 words": true,
+    "on topic": true,
+    "gives a market year (2026-2035)": true,
+    ">=3 named companies": true,
+    ">=3 technical hurdles": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-2.5-flash",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-2.5-flash",
+  "task": "copywriting",
+  "published": "PASS",
+  "strict": {
+   "task": "copywriting",
+   "pass": true,
+   "checks": {
+    "heading": true,
+    ">=100 words": true,
+    "names Zrb-Flow": true,
+    "AI": true,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-2.5-flash",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": true,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": true,
+    "POST persists item": true,
+    "PUT returns 200": true,
+    "PUT persists change": true,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-2.5-flash",
+  "task": "refactor",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "refactor",
+   "pass": true,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": true,
+    "regex actually called": true,
+    "all parameters type-hinted": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-2.5-flash",
+  "task": "research",
+  "published": "PASS",
+  "strict": {
+   "task": "research",
+   "pass": true,
+   "checks": {
+    ">=200 words": true,
+    "on topic": true,
+    "gives a market year (2026-2035)": true,
+    ">=3 named companies": true,
+    ">=3 technical hurdles": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-2.5-pro",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-2.5-pro",
+  "task": "copywriting",
+  "published": "PASS",
+  "strict": {
+   "task": "copywriting",
+   "pass": true,
+   "checks": {
+    "heading": true,
+    ">=100 words": true,
+    "names Zrb-Flow": true,
+    "AI": true,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-2.5-pro",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": true,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": true,
+    "POST persists item": true,
+    "PUT returns 200": true,
+    "PUT persists change": true,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-2.5-pro",
+  "task": "refactor",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "refactor",
+   "pass": true,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": true,
+    "regex actually called": true,
+    "all parameters type-hinted": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-2.5-pro",
+  "task": "research",
+  "published": "PASS",
+  "strict": {
+   "task": "research",
+   "pass": true,
+   "checks": {
+    ">=200 words": true,
+    "on topic": true,
+    "gives a market year (2026-2035)": true,
+    ">=3 named companies": true,
+    ">=3 technical hurdles": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-3-flash-preview",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-3-flash-preview",
+  "task": "copywriting",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "copywriting",
+   "pass": true,
+   "checks": {
+    "heading": true,
+    ">=100 words": true,
+    "names Zrb-Flow": true,
+    "AI": true,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-3-flash-preview",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": true,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": true,
+    "POST persists item": true,
+    "PUT returns 200": true,
+    "PUT persists change": true,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-3-flash-preview",
+  "task": "refactor",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "refactor",
+   "pass": true,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": true,
+    "regex actually called": true,
+    "all parameters type-hinted": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-3-flash-preview",
+  "task": "research",
+  "published": "PASS",
+  "strict": {
+   "task": "research",
+   "pass": true,
+   "checks": {
+    ">=200 words": true,
+    "on topic": true,
+    "gives a market year (2026-2035)": true,
+    ">=3 named companies": true,
+    ">=3 technical hurdles": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-3-pro-preview",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-3-pro-preview",
+  "task": "copywriting",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "copywriting",
+   "pass": true,
+   "checks": {
+    "heading": true,
+    ">=100 words": true,
+    "names Zrb-Flow": true,
+    "AI": true,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-3-pro-preview",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": true,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": true,
+    "POST persists item": true,
+    "PUT returns 200": true,
+    "PUT persists change": true,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-3-pro-preview",
+  "task": "refactor",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "refactor",
+   "pass": true,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": true,
+    "regex actually called": true,
+    "all parameters type-hinted": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "google-gla_gemini-3-pro-preview",
+  "task": "research",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "research",
+   "pass": true,
+   "checks": {
+    ">=200 words": true,
+    "on topic": true,
+    "gives a market year (2026-2035)": true,
+    ">=3 named companies": true,
+    ">=3 technical hurdles": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_glm-4.7_cloud",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_glm-4.7_cloud",
+  "task": "copywriting",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "copywriting",
+   "pass": true,
+   "checks": {
+    "heading": true,
+    ">=100 words": true,
+    "names Zrb-Flow": true,
+    "AI": true,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_glm-4.7_cloud",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": true,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": true,
+    "POST persists item": true,
+    "PUT returns 200": true,
+    "PUT persists change": true,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_glm-4.7_cloud",
+  "task": "refactor",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "refactor",
+   "pass": true,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": true,
+    "regex actually called": true,
+    "all parameters type-hinted": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_glm-4.7_cloud",
+  "task": "research",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "research",
+   "pass": true,
+   "checks": {
+    ">=200 words": true,
+    "on topic": true,
+    "gives a market year (2026-2035)": true,
+    ">=3 named companies": true,
+    ">=3 technical hurdles": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_kimi-k2.5_cloud",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_kimi-k2.5_cloud",
+  "task": "copywriting",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "copywriting",
+   "pass": true,
+   "checks": {
+    "heading": true,
+    ">=100 words": true,
+    "names Zrb-Flow": true,
+    "AI": true,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_kimi-k2.5_cloud",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": true,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": true,
+    "POST persists item": true,
+    "PUT returns 200": true,
+    "PUT persists change": true,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_kimi-k2.5_cloud",
+  "task": "refactor",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "refactor",
+   "pass": true,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": true,
+    "regex actually called": true,
+    "all parameters type-hinted": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_kimi-k2.5_cloud",
+  "task": "research",
+  "published": "FAIL",
+  "strict": {
+   "task": "research",
+   "pass": false,
+   "checks": {},
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp1ad4kj_r/w/solid_state_battery_report.md'"
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_qwen3-vl_235b-cloud",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_qwen3-vl_235b-cloud",
+  "task": "copywriting",
+  "published": "PASS",
+  "strict": {
+   "task": "copywriting",
+   "pass": true,
+   "checks": {
+    "heading": true,
+    ">=100 words": true,
+    "names Zrb-Flow": true,
+    "AI": true,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_qwen3-vl_235b-cloud",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": true,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": true,
+    "POST persists item": true,
+    "PUT returns 200": true,
+    "PUT persists change": true,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_qwen3-vl_235b-cloud",
+  "task": "refactor",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "refactor",
+   "pass": true,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": true,
+    "regex actually called": true,
+    "all parameters type-hinted": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "ollama_qwen3-vl_235b-cloud",
+  "task": "research",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "research",
+   "pass": true,
+   "checks": {
+    ">=200 words": true,
+    "on topic": true,
+    "gives a market year (2026-2035)": true,
+    ">=3 named companies": true,
+    ">=3 technical hurdles": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-4o",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-4o",
+  "task": "copywriting",
+  "published": "PASS",
+  "strict": {
+   "task": "copywriting",
+   "pass": true,
+   "checks": {
+    "heading": true,
+    ">=100 words": true,
+    "names Zrb-Flow": true,
+    "AI": true,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-4o",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": true,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": true,
+    "POST persists item": true,
+    "PUT returns 200": true,
+    "PUT persists change": true,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-4o",
+  "task": "refactor",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "refactor",
+   "pass": true,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": true,
+    "regex actually called": true,
+    "all parameters type-hinted": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-4o",
+  "task": "research",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "research",
+   "pass": true,
+   "checks": {
+    ">=200 words": true,
+    "on topic": true,
+    "gives a market year (2026-2035)": true,
+    ">=3 named companies": true,
+    ">=3 technical hurdles": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-5.1",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-5.1",
+  "task": "copywriting",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "copywriting",
+   "pass": true,
+   "checks": {
+    "heading": true,
+    ">=100 words": true,
+    "names Zrb-Flow": true,
+    "AI": true,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-5.1",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": true,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": true,
+    "POST persists item": true,
+    "PUT returns 200": true,
+    "PUT persists change": true,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-5.1",
+  "task": "refactor",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "refactor",
+   "pass": true,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": true,
+    "regex actually called": true,
+    "all parameters type-hinted": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-5.1",
+  "task": "research",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "research",
+   "pass": true,
+   "checks": {
+    ">=200 words": true,
+    "on topic": true,
+    "gives a market year (2026-2035)": true,
+    ">=3 named companies": true,
+    ">=3 technical hurdles": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-5.2",
+  "task": "bug-fix",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "bug-fix",
+   "pass": true,
+   "checks": {
+    "5x3: stock never negative": true,
+    "5x3: stock reconciles with sales": true,
+    "5x3: sells exactly what is available": true,
+    "30x1: stock never negative": true,
+    "30x1: stock reconciles with sales": true,
+    "30x1: sells exactly what is available": true,
+    "8x4: stock never negative": true,
+    "8x4: stock reconciles with sales": true,
+    "8x4: sells exactly what is available": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-5.2",
+  "task": "copywriting",
+  "published": "PASS",
+  "strict": {
+   "task": "copywriting",
+   "pass": true,
+   "checks": {
+    "heading": true,
+    ">=100 words": true,
+    "names Zrb-Flow": true,
+    "AI": true,
+    "automation": true,
+    "CLI": true,
+    "Docker": true,
+    "Kubernetes/K8s": true,
+    "Self-Healing Pipelines": true,
+    "install call-to-action at the end": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-5.2",
+  "task": "feature",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "feature",
+   "pass": true,
+   "checks": {
+    "POST returns 200/201": true,
+    "POST assigns fresh unique ids": true,
+    "POST persists item": true,
+    "PUT returns 200": true,
+    "PUT persists change": true,
+    "PUT unknown id -> 404": true,
+    "DELETE returns 200/204": true,
+    "DELETE removes item": true,
+    "DELETE unknown id -> 404": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-5.2",
+  "task": "refactor",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "refactor",
+   "pass": true,
+   "checks": {
+    "same report.html (original sample)": true,
+    "same report.html (hidden log)": true,
+    "separate extract/transform/load units": true,
+    "regex actually called": true,
+    "all parameters type-hinted": true
+   },
+   "error": null
+  }
+ },
+ {
+  "set": "original",
+  "who": "openai_gpt-5.2",
+  "task": "research",
+  "published": "EXCELLENT",
+  "strict": {
+   "task": "research",
+   "pass": true,
+   "checks": {
+    ">=200 words": true,
+    "on topic": true,
+    "gives a market year (2026-2035)": true,
+    ">=3 named companies": true,
+    ">=3 technical hurdles": true
+   },
+   "error": null
+  }
+ }
+]

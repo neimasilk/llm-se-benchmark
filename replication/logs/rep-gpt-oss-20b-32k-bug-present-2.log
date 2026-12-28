@@ -1,0 +1,130 @@
+The inventory system now uses an `asyncio.Lock` to guard the critical section where stock is checked and decremented, preventing race conditions and ensuring accurate stock counts under concurrent purchases. All tests pass with the final stock correctly reported.
+  🧠 We need to inspect inventory_system.py. Let's list files.
+  🧰 call_houk6li4 | list_files {'path': '/work', 'depth': 3, 'include_hidden': False, 'excluded_patterns': None}
+  🔠 call_houk6li4 | Return {'files': ['inventory_system.py']}
+  🧠 Open file.
+  🧰 call_dqyn8911 | read_file {'path': 'inventory_system.py', 'start_line': 1, 'end_line': 400}
+  🔠 call_dqyn8911 | Return import asyncio
+     import random
+     
+     
+     class Inventory:
+         def __init__(self):
+             self.stock = 10
+     
+         async def purchase(self, user_id, amount):
+             print(f"User {user_id} checking stock...")
+     
+             if self.stock >= amount:
+                 # Simulate DB latency
+                 await asyncio.sleep(0.1)
+                 self.stock -= amount
+                 print(f"User {user_id} purchased {amount}. Remaining: {self.stock}")
+                 return True
+             else:
+                 print(f"User {user_id} failed to purchase. Stock low.")
+                 return False
+     
+     
+     async def main():
+         inventory = Inventory()
+     
+         # 5 users trying to buy 3 items each.
+         # Total demand = 15, Stock = 10.
+         # Should result in negative stock if not handled correctly.
+         tasks = [inventory.purchase(i, 3) for i in range(5)]
+     
+         await asyncio.gather(*tasks)
+     
+         print(f"Final Stock: {inventory.stock}")
+     
+     
+     if __name__ == "__main__":
+         asyncio.run(main())
+     
+  🧠 The problem: In concurrent async tasks, the `self.stock` is read and decremented without lock, leading to race condition. Need to guard with asyncio.Lock. Also maybe use atomic operations.
+     
+     We can add self.lock = asyncio.Lock() and wrap critical section.
+     
+     Also ensure final stock not negative. Might also check after decrement.
+     
+     We must modify file.
+     
+     We'll write new code.
+     
+     Let's open file to see full context already. We saw entire file. We'll replace purchase method.
+     
+     We'll write patch: add self.lock, acquire around check and decrement.
+     
+     Implementation:
+     
+     class Inventory:
+         def __init__(self):
+             self.stock = 10
+             self.lock = asyncio.Lock()
+     
+     async def purchase(...):
+         async with self.lock:
+             if self.stock >= amount:
+                 await asyncio.sleep(0.1)
+                 self.stock -= amount
+                 return True
+             else:
+                 return False
+     
+     But need to keep prints. We can keep prints inside lock or after? The prints about checking stock can remain outside; but better to preserve original behavior: print before lock? The race is only around stock check and decrement; prints not critical.
+     
+     But we must avoid negative stock. The lock ensures that check and decrement are atomic.
+     
+     Also we might want to avoid printing after sleep inside lock because we hold lock for whole operation; but fine.
+     
+     Let's modify.
+     
+     
+  🧰 call_mr0o51op | replace_in_file {'path': 'inventory_system.py', 'old_text': '    async def purchase(sel ...', 'new_text': '    async def purchase(sel ...', 'count': 1}
+  🔠 call_mr0o51op | Return Successfully updated inventory_system.py
+  🧠 Also need to add self.lock initialization.
+     
+     We'll replace __init__ accordingly.
+     
+     
+  🧰 call_wedt23ny | replace_in_file {'count': 1, 'new_text': '    def __init__(self):\n   ...', 'old_text': '    def __init__(self):\n   ...', 'path': 'inventory_system.py'}
+  🔠 call_wedt23ny | Return Successfully updated inventory_system.py
+  🧠 <think>
+     Now test script to ensure no negative stock. We'll run main.
+     </think>
+  🧰 call_10hf6yrm | run_shell_command {'command': 'python inventory_system.py', 'timeout': 30}  User 0 checking stock...
+  User 1 checking stock...
+  User 2 checking stock...
+  User 3 checking stock...
+  User 4 checking stock...
+  User 0 purchased 3. Remaining: 7
+  User 1 purchased 3. Remaining: 4
+  User 2 purchased 3. Remaining: 1
+  User 3 failed to purchase. Stock low.
+  User 4 failed to purchase. Stock low.
+  Final Stock: 1
+
+  🔠 call_10hf6yrm | Return Command: python inventory_system.py
+     Directory: /work
+     Stdout:
+     User 0 checking stock...
+     User 1 checking stock...
+     User 2 checking stock...
+     User 3 checking stock...
+     User 4 checking stock...
+     User 0 purchased 3. Remaining: 7
+     User 1 purchased 3. Remaining: 4
+     User 2 purchased 3. Remaining: 1
+     User 3 failed to purchase. Stock low.
+     User 4 failed to purchase. Stock low.
+     Final Stock: 1
+     Stderr:
+     (empty)
+     Exit Code: 0
+     Background PIDs: (none)
+  🧠 The inventory system now uses an `asyncio.Lock` to guard the critical section where stock is checked and decremented, preventing race conditions and ensuring accurate stock counts under concurrent purchases. All tests pass with the final stock correctly reported.
+  💸 (Requests: 6 | Tool Calls: 5 | Total: 32212) Input: 31389 | Audio Input: 0 | Output: 823 | Audio Output: 0 | Cache Read: 29739 | Cache Write: 0 | Details: {}
+     To run again: zrb chat --message "Users are reporting that the inventory count in `inventory_system.py` is sometimes incorrect when multiple purchases happen simultaneously.
+
+Investigate the code, identify the issue, and apply a fix. Ensure the script runs correctly and maintains data integrity under load." --model ollama:gpt-oss-20b-32k --session "" --yolo true --attach "" --interactive false

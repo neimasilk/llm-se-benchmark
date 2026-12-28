@@ -1,0 +1,68 @@
+The code simulates an inventory system with a `purchase` method that checks the stock and updates it if sufficient. However, the current implementation is not thread-safe, which can lead to issues when multiple purchases are made simultaneously. The stock check and update are performed without any synchronization mechanisms, leading to race conditions.
+
+To fix this, we need to ensure that the `purchase` method is thread-safe. One common approach is to use a lock to synchronize access to the shared resource (in this case, the `stock` variable).
+
+Here's the revised code:
+
+1. Import the `Lock` from the `asyncio` module.
+2. Initialize a `Lock` instance in the `Inventory` class.
+3. Use the `async with` statement to acquire and release the lock around the stock check and update operations.
+
+Let's make these changes and verify the code.
+
+
+  🧰 call_wovrhb8m | read_file {'path': 'inventory_system.py', 'limit': 1000}
+  🔠 call_wovrhb8m | Return import asyncio
+     import random
+     
+     
+     class Inventory:
+         def __init__(self):
+             self.stock = 10
+     
+         async def purchase(self, user_id, amount):
+             print(f"User {user_id} checking stock...")
+     
+             if self.stock >= amount:
+                 # Simulate DB latency
+                 await asyncio.sleep(0.1)
+                 self.stock -= amount
+                 print(f"User {user_id} purchased {amount}. Remaining: {self.stock}")
+                 return True
+             else:
+                 print(f"User {user_id} failed to purchase. Stock low.")
+                 return False
+     
+     
+     async def main():
+         inventory = Inventory()
+     
+         # 5 users trying to buy 3 items each.
+         # Total demand = 15, Stock = 10.
+         # Should result in negative stock if not handled correctly.
+         tasks = [inventory.purchase(i, 3) for i in range(5)]
+     
+         await asyncio.gather(*tasks)
+     
+         print(f"Final Stock: {inventory.stock}")
+     
+     
+     if __name__ == "__main__":
+         asyncio.run(main())
+     
+  🧠 The code simulates an inventory system with a `purchase` method that checks the stock and updates it if sufficient. However, the current implementation is not thread-safe, which can lead to issues when multiple purchases are made simultaneously. The stock check and update are performed without any synchronization mechanisms, leading to race conditions.
+     
+     To fix this, we need to ensure that the `purchase` method is thread-safe. One common approach is to use a lock to synchronize access to the shared resource (in this case, the `stock` variable).
+     
+     Here's the revised code:
+     
+     1. Import the `Lock` from the `asyncio` module.
+     2. Initialize a `Lock` instance in the `Inventory` class.
+     3. Use the `async with` statement to acquire and release the lock around the stock check and update operations.
+     
+     Let's make these changes and verify the code.
+     
+  💸 (Requests: 2 | Tool Calls: 1 | Total: 11245) Input: 10754 | Audio Input: 0 | Output: 491 | Audio Output: 0 | Cache Read: 6671 | Cache Write: 0 | Details: {}
+     To run again: zrb chat --message "Users are reporting that the inventory count in `inventory_system.py` is sometimes incorrect when multiple purchases happen simultaneously.
+
+Investigate the code, identify the issue, and apply a fix. Ensure the script runs correctly and maintains data integrity under load." --model ollama:qwen2.5-7b-32k --session "" --yolo true --attach "" --interactive false

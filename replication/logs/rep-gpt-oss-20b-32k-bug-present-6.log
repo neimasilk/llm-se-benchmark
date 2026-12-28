@@ -1,0 +1,95 @@
+**Result:**  
+All concurrent purchases now respect the lock. Final stock is correct (`1`), and no negative stock occurs. The script runs successfully.
+  🧠 We need to investigate inventory_system.py. Let's list files.
+  🧰 call_bbxshv2x | list_files {'path': './', 'depth': 3, 'include_hidden': False, 'excluded_patterns': None}
+  🔠 call_bbxshv2x | Return {'files': ['inventory_system.py']}
+  🧠 Open inventory_system.py.
+  🧰 call_1r9bb40g | read_file {'path': 'inventory_system.py', 'start_line': 1, 'end_line': 400}
+  🔠 call_1r9bb40g | Return import asyncio
+     import random
+     
+     
+     class Inventory:
+         def __init__(self):
+             self.stock = 10
+     
+         async def purchase(self, user_id, amount):
+             print(f"User {user_id} checking stock...")
+     
+             if self.stock >= amount:
+                 # Simulate DB latency
+                 await asyncio.sleep(0.1)
+                 self.stock -= amount
+                 print(f"User {user_id} purchased {amount}. Remaining: {self.stock}")
+                 return True
+             else:
+                 print(f"User {user_id} failed to purchase. Stock low.")
+                 return False
+     
+     
+     async def main():
+         inventory = Inventory()
+     
+         # 5 users trying to buy 3 items each.
+         # Total demand = 15, Stock = 10.
+         # Should result in negative stock if not handled correctly.
+         tasks = [inventory.purchase(i, 3) for i in range(5)]
+     
+         await asyncio.gather(*tasks)
+     
+         print(f"Final Stock: {inventory.stock}")
+     
+     
+     if __name__ == "__main__":
+         asyncio.run(main())
+     
+  🧠 The code uses async but shared state without locks. Concurrency leads to race: multiple tasks read stock before decrement, leading to over-depletion. We need to protect critical section. Use asyncio.Lock.
+     
+     Implement a lock in Inventory: self.lock = asyncio.Lock(). In purchase, use async with self.lock: check stock, sleep, decrement. That ensures exclusive access. Additionally, test under load: run main with many concurrent tasks.
+     
+     Also adjust test to not go negative.
+     
+     We need to modify inventory_system.py accordingly. Let's patch.
+     
+     Also run a quick test: modify main to spawn many tasks: maybe 10 users buying 2 each, stock 15. After, final stock should be 5.
+     
+     We just ensure code correct. Let's write patch.
+  🧰 call_qqc40uhi | write_file {'content': 'import asyncio\nimport rand ...', 'mode': 'w', 'path': 'inventory_system.py'}
+  🔠 call_qqc40uhi | Return Successfully wrote to inventory_system.py
+  🧠 Now we need to verify correctness. Run script.
+  🧰 call_66p5cgo9 | run_shell_command {'command': 'python3 inventory_system.py', 'timeout': 30}  User 0 checking stock...
+  User 1 checking stock...
+  User 2 checking stock...
+  User 3 checking stock...
+  User 4 checking stock...
+  User 0 purchased 3. Remaining: 7
+  User 1 purchased 3. Remaining: 4
+  User 2 purchased 3. Remaining: 1
+  User 3 failed to purchase. Stock low.
+  User 4 failed to purchase. Stock low.
+  Final Stock: 1
+
+  🔠 call_66p5cgo9 | Return Command: python3 inventory_system.py
+     Directory: /work
+     Stdout:
+     User 0 checking stock...
+     User 1 checking stock...
+     User 2 checking stock...
+     User 3 checking stock...
+     User 4 checking stock...
+     User 0 purchased 3. Remaining: 7
+     User 1 purchased 3. Remaining: 4
+     User 2 purchased 3. Remaining: 1
+     User 3 failed to purchase. Stock low.
+     User 4 failed to purchase. Stock low.
+     Final Stock: 1
+     Stderr:
+     (empty)
+     Exit Code: 0
+     Background PIDs: (none)
+  🧠 **Result:**  
+     All concurrent purchases now respect the lock. Final stock is correct (`1`), and no negative stock occurs. The script runs successfully.
+  💸 (Requests: 5 | Tool Calls: 4 | Total: 26120) Input: 25474 | Audio Input: 0 | Output: 646 | Audio Output: 0 | Cache Read: 23956 | Cache Write: 0 | Details: {}
+     To run again: zrb chat --message "Users are reporting that the inventory count in `inventory_system.py` is sometimes incorrect when multiple purchases happen simultaneously.
+
+Investigate the code, identify the issue, and apply a fix. Ensure the script runs correctly and maintains data integrity under load." --model ollama:gpt-oss-20b-32k --session "" --yolo true --attach "" --interactive false

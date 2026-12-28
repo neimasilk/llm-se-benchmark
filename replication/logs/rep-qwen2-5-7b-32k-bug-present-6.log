@@ -1,0 +1,68 @@
+The provided `inventory_system.py` code simulates an inventory system where multiple users attempt to purchase items concurrently. The primary issue here is that the `self.stock` variable is shared across all coroutine tasks and not properly protected against concurrent modifications, leading to potential race conditions and incorrect stock counts.
+
+To fix this, we need to ensure that the `purchase` method is thread-safe or coroutine-safe. Given that we are using `asyncio`, we can utilize the `asyncio.Lock` to ensure that only one task can modify the stock at a time.
+
+Here's the plan to fix the issue:
+
+1. Import `asyncio.Lock`.
+2. Add a `lock` attribute to the `Inventory` class.
+3. Acquire the lock before modifying the `stock` and release it afterward.
+
+Let's implement these changes.
+
+
+  🧰 call_0xa3uoh1 | read_file {'path': '/work/inventory_system.py', 'offset': 0, 'limit': 1000}
+  🔠 call_0xa3uoh1 | Return import asyncio
+     import random
+     
+     
+     class Inventory:
+         def __init__(self):
+             self.stock = 10
+     
+         async def purchase(self, user_id, amount):
+             print(f"User {user_id} checking stock...")
+     
+             if self.stock >= amount:
+                 # Simulate DB latency
+                 await asyncio.sleep(0.1)
+                 self.stock -= amount
+                 print(f"User {user_id} purchased {amount}. Remaining: {self.stock}")
+                 return True
+             else:
+                 print(f"User {user_id} failed to purchase. Stock low.")
+                 return False
+     
+     
+     async def main():
+         inventory = Inventory()
+     
+         # 5 users trying to buy 3 items each.
+         # Total demand = 15, Stock = 10.
+         # Should result in negative stock if not handled correctly.
+         tasks = [inventory.purchase(i, 3) for i in range(5)]
+     
+         await asyncio.gather(*tasks)
+     
+         print(f"Final Stock: {inventory.stock}")
+     
+     
+     if __name__ == "__main__":
+         asyncio.run(main())
+     
+  🧠 The provided `inventory_system.py` code simulates an inventory system where multiple users attempt to purchase items concurrently. The primary issue here is that the `self.stock` variable is shared across all coroutine tasks and not properly protected against concurrent modifications, leading to potential race conditions and incorrect stock counts.
+     
+     To fix this, we need to ensure that the `purchase` method is thread-safe or coroutine-safe. Given that we are using `asyncio`, we can utilize the `asyncio.Lock` to ensure that only one task can modify the stock at a time.
+     
+     Here's the plan to fix the issue:
+     
+     1. Import `asyncio.Lock`.
+     2. Add a `lock` attribute to the `Inventory` class.
+     3. Acquire the lock before modifying the `stock` and release it afterward.
+     
+     Let's implement these changes.
+     
+  💸 (Requests: 2 | Tool Calls: 1 | Total: 11236) Input: 10760 | Audio Input: 0 | Output: 476 | Audio Output: 0 | Cache Read: 6671 | Cache Write: 0 | Details: {}
+     To run again: zrb chat --message "Users are reporting that the inventory count in `inventory_system.py` is sometimes incorrect when multiple purchases happen simultaneously.
+
+Investigate the code, identify the issue, and apply a fix. Ensure the script runs correctly and maintains data integrity under load." --model ollama:qwen2.5-7b-32k --session "" --yolo true --attach "" --interactive false

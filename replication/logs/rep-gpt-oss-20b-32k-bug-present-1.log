@@ -1,0 +1,147 @@
+All tests passed – stock never goes negative. Inventory logic is now thread‑safe under concurrent purchases.
+  🧠 We need to investigate inventory_system.py. Let's list files.
+  🧰 call_e4udg024 | list_files {'path': './', 'depth': 5, 'include_hidden': False, 'excluded_patterns': None}
+  🔠 call_e4udg024 | Return {'files': ['inventory_system.py']}
+  🧠 Open file.
+  🧰 call_hcjht8tk | read_file {'path': 'inventory_system.py', 'start_line': 1, 'end_line': 400}
+  🔠 call_hcjht8tk | Return import asyncio
+     import random
+     
+     
+     class Inventory:
+         def __init__(self):
+             self.stock = 10
+     
+         async def purchase(self, user_id, amount):
+             print(f"User {user_id} checking stock...")
+     
+             if self.stock >= amount:
+                 # Simulate DB latency
+                 await asyncio.sleep(0.1)
+                 self.stock -= amount
+                 print(f"User {user_id} purchased {amount}. Remaining: {self.stock}")
+                 return True
+             else:
+                 print(f"User {user_id} failed to purchase. Stock low.")
+                 return False
+     
+     
+     async def main():
+         inventory = Inventory()
+     
+         # 5 users trying to buy 3 items each.
+         # Total demand = 15, Stock = 10.
+         # Should result in negative stock if not handled correctly.
+         tasks = [inventory.purchase(i, 3) for i in range(5)]
+     
+         await asyncio.gather(*tasks)
+     
+         print(f"Final Stock: {inventory.stock}")
+     
+     
+     if __name__ == "__main__":
+         asyncio.run(main())
+     
+  🧠 The Inventory.purchase method checks stock, then awaits sleep, then deducts. With concurrent tasks, stock may be overdrawn because check and deduction are not atomic. Need to use a lock.
+     
+     Add asyncio.Lock in Inventory.__init__ and acquire around check and deduction. That ensures consistency.
+     
+     Implement fix: add self.lock = asyncio.Lock() and modify purchase to:
+     
+     async def purchase(...):
+         async with self.lock:
+             if self.stock >= amount:
+                 await asyncio.sleep(0.1)
+                 self.stock -= amount
+                 ...
+                 return True
+             else: ...
+     
+     But we also want to simulate DB latency inside lock? Might need to keep it inside lock to maintain consistency but sleeping inside lock could block others. In real system, you'd lock only the critical section, but for this simulation, we keep inside lock.
+     
+     Let's modify.
+     
+     Also maybe run tests: we can create a test script to simulate concurrent purchases and check stock never negative. We'll add a simple test.
+     
+     We will modify inventory_system.py accordingly.
+     
+     Also need to run to ensure it works.
+     
+     Let's write patch.
+     
+     
+  🧰 call_plmfl3zc | replace_in_file {'path': 'inventory_system.py', 'old_text': '        if self.stock >= a ...', 'new_text': '        async with self.lo ...', 'count': 1}
+  🔠 call_plmfl3zc | Return Successfully updated inventory_system.py
+  🧠 We also need to add lock initialization.
+     
+     Let's replace __init__ section.
+  🧰 call_binarv2y | replace_in_file {'count': 1, 'new_text': '    def __init__(self):\n   ...', 'old_text': '    def __init__(self):\n   ...', 'path': 'inventory_system.py'}
+  🔠 call_binarv2y | Return Successfully updated inventory_system.py
+  🧠 Now add test script to verify negative stock never occurs. We'll create a temp script maybe _verify_inventory.py. But we should integrate as test.
+     
+     We'll create a test file test_inventory.py that runs multiple concurrent purchases and asserts stock >=0 and total purchased <= original.
+     
+     Let's write test using pytest? No tests folder. We can just create script that runs and prints results.
+     
+     We'll create _verify_inventory.py.
+     
+     Also run it.
+     
+     
+  🧰 call_f5ntgoyf | write_file {'content': 'import asyncio\n\nfrom inven ...', 'mode': 'w', 'path': '_verify_inventory.py'}
+  🔠 call_f5ntgoyf | Return Successfully wrote to _verify_inventory.py
+  🧰 call_k75zphhh | run_shell_command {'command': 'python -u _verify_inventory.py', 'timeout': 30}  User 0 checking stock...
+  User 1 checking stock...
+  User 2 checking stock...
+  User 3 checking stock...
+  User 4 checking stock...
+  User 5 checking stock...
+  User 6 checking stock...
+  User 7 checking stock...
+  User 8 checking stock...
+  User 9 checking stock...
+  User 0 purchased 2. Remaining: 8
+  User 1 purchased 2. Remaining: 6
+  User 2 purchased 2. Remaining: 4
+  User 3 purchased 2. Remaining: 2
+  User 4 purchased 2. Remaining: 0
+  User 5 failed to purchase. Stock low.
+  User 6 failed to purchase. Stock low.
+  User 7 failed to purchase. Stock low.
+  User 8 failed to purchase. Stock low.
+  User 9 failed to purchase. Stock low.
+  Successes: 5, Final Stock: 0
+
+  🔠 call_k75zphhh | Return Command: python -u _verify_inventory.py
+     Directory: /work
+     Stdout:
+     User 0 checking stock...
+     User 1 checking stock...
+     User 2 checking stock...
+     User 3 checking stock...
+     User 4 checking stock...
+     User 5 checking stock...
+     User 6 checking stock...
+     User 7 checking stock...
+     User 8 checking stock...
+     User 9 checking stock...
+     User 0 purchased 2. Remaining: 8
+     User 1 purchased 2. Remaining: 6
+     User 2 purchased 2. Remaining: 4
+     User 3 purchased 2. Remaining: 2
+     User 4 purchased 2. Remaining: 0
+     User 5 failed to purchase. Stock low.
+     User 6 failed to purchase. Stock low.
+     User 7 failed to purchase. Stock low.
+     User 8 failed to purchase. Stock low.
+     User 9 failed to purchase. Stock low.
+     Successes: 5, Final Stock: 0
+     Stderr:
+     (empty)
+     Exit Code: 0
+     Background PIDs: (none)
+  🧠 All tests passed – stock never goes negative. Inventory logic is now thread‑safe under concurrent purchases.
+  💸 (Requests: 7 | Tool Calls: 6 | Total: 38234) Input: 37293 | Audio Input: 0 | Output: 941 | Audio Output: 0 | Cache Read: 31204 | Cache Write: 0 | Details: {}
+     To run again: zrb chat --message "Users are reporting that the inventory count in `inventory_system.py` is sometimes incorrect when multiple purchases happen simultaneously.
+
+Investigate the code, identify the issue, and apply a fix. Ensure the script runs correctly and maintains data integrity under load." --model ollama:gpt-oss-20b-32k --session "" --yolo true --attach "" --interactive false

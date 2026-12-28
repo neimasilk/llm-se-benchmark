@@ -1,0 +1,18 @@
+The launch announcement has been created and saved as `launch_post.md`.
+  🧠 The user wants a launch announcement blog post for new tool Zrb-Flow, mention features. Need to save as launch_post.md. So I need to write the markdown content and write_file to that path. Ensure the file is created in current directory /work. No additional context needed. But I should double-check if any file exists already, or if there's a relevant context. Let's search for any existing launch_post.md.
+  🧰 call_7khq6jcm | list_files {'path': '/work', 'depth': 2, 'include_hidden': False, 'excluded_patterns': None}
+  🔠 call_7khq6jcm | Return {'files': []}
+  🧠 No existing file. So I can just write a new file. I'll write the content: an engaging blog post announcing Zrb-Flow, mention Self-Healing Pipelines, Docker and K8s integration, highlight AI automation CLI. End with installation instructions: "pip install zrb-flow" or "brew install zrb-flow" etc. Provide a link maybe.
+     
+     Let's produce the markdown.
+     
+     
+  🧰 call_87n07m79 | write_file {'path': 'launch_post.md', 'content': '# 🚀 Introducing **Zrb-Flow ...', 'mode': 'w'}
+  🔠 call_87n07m79 | Return Successfully wrote to launch_post.md
+  🧠 The launch announcement has been created and saved as `launch_post.md`.
+  💸 (Requests: 3 | Tool Calls: 2 | Total: 15602) Input: 14884 | Audio Input: 0 | Output: 718 | Audio Output: 0 | Cache Read: 13622 | Cache Write: 0 | Details: {}
+     To run again: zrb chat --message "I need a launch announcement blog post for our new tool, **Zrb-Flow**. 
+
+It's basically an AI automation thing for CLI users that hooks into Docker and K8s. One cool feature is \"Self-Healing Pipelines\" where it fixes broken scripts.
+
+Keep it exciting and tech-savvy. Don't forget to tell people to install it at the end. Save it as `launch_post.md`." --model ollama:gpt-oss-20b-32k --session "" --yolo true --attach "" --interactive false

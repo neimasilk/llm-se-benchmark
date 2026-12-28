@@ -1,0 +1,96 @@
+Test run shows no negative stock and data integrity preserved. The script now uses an asyncio lock to serialize purchase operations.
+  🧠 We need to investigate inventory_system.py. Let's list files.
+  🧰 call_eotzsb2w | list_files {'path': '/work', 'depth': 3, 'include_hidden': False, 'excluded_patterns': None}
+  🔠 call_eotzsb2w | Return {'files': ['inventory_system.py']}
+  🧠 Open file.
+  🧰 call_202hwpdp | read_file {'path': 'inventory_system.py', 'start_line': 1, 'end_line': 400}
+  🔠 call_202hwpdp | Return import asyncio
+     import random
+     
+     
+     class Inventory:
+         def __init__(self):
+             self.stock = 10
+     
+         async def purchase(self, user_id, amount):
+             print(f"User {user_id} checking stock...")
+     
+             if self.stock >= amount:
+                 # Simulate DB latency
+                 await asyncio.sleep(0.1)
+                 self.stock -= amount
+                 print(f"User {user_id} purchased {amount}. Remaining: {self.stock}")
+                 return True
+             else:
+                 print(f"User {user_id} failed to purchase. Stock low.")
+                 return False
+     
+     
+     async def main():
+         inventory = Inventory()
+     
+         # 5 users trying to buy 3 items each.
+         # Total demand = 15, Stock = 10.
+         # Should result in negative stock if not handled correctly.
+         tasks = [inventory.purchase(i, 3) for i in range(5)]
+     
+         await asyncio.gather(*tasks)
+     
+         print(f"Final Stock: {inventory.stock}")
+     
+     
+     if __name__ == "__main__":
+         asyncio.run(main())
+     
+  🧠 The issue: race condition because stock check and decrement not atomic. Using async with no lock. Need to use asyncio.Lock.
+     
+     Add lock in Inventory, protect purchase.
+     
+     Also maybe use random sleep to simulate DB latency, but fine.
+     
+     Implement fix. Let's modify inventory_system.py to add lock.
+  🧰 call_skgyf3mb | replace_in_file {'path': 'inventory_system.py', 'old_text': 'class Inventory:\n    def _ ...', 'new_text': 'class Inventory:\n    def _ ...', 'count': 1}
+  🔠 call_skgyf3mb | Return Successfully updated inventory_system.py
+  🧠 We inserted lock but need to import asyncio already present. Need to adjust purchase method to use async with self._lock. Let's edit method.
+     
+     
+  🧰 call_vuurrrkc | replace_in_file {'count': 1, 'new_text': 'async def purchase(self, u ...', 'old_text': 'async def purchase(self, u ...', 'path': 'inventory_system.py'}
+  🔠 call_vuurrrkc | Return Successfully updated inventory_system.py
+  🧠 Run tests simulation to ensure no negative stock.
+     
+     We'll run script.
+  🧰 call_cggpr5jd | run_shell_command {'command': 'python inventory_system.py', 'timeout': 30}  User 0 checking stock...
+  User 0 purchased 3. Remaining: 7
+  User 1 checking stock...
+  User 1 purchased 3. Remaining: 4
+  User 2 checking stock...
+  User 2 purchased 3. Remaining: 1
+  User 3 checking stock...
+  User 3 failed to purchase. Stock low.
+  User 4 checking stock...
+  User 4 failed to purchase. Stock low.
+  Final Stock: 1
+
+  🔠 call_cggpr5jd | Return Command: python inventory_system.py
+     Directory: /work
+     Stdout:
+     User 0 checking stock...
+     User 0 purchased 3. Remaining: 7
+     User 1 checking stock...
+     User 1 purchased 3. Remaining: 4
+     User 2 checking stock...
+     User 2 purchased 3. Remaining: 1
+     User 3 checking stock...
+     User 3 failed to purchase. Stock low.
+     User 4 checking stock...
+     User 4 failed to purchase. Stock low.
+     Final Stock: 1
+     Stderr:
+     (empty)
+     Exit Code: 0
+     Background PIDs: (none)
+  🧠 Test run shows no negative stock and data integrity preserved. The script now uses an asyncio lock to serialize purchase operations.
+  💸 (Requests: 6 | Tool Calls: 5 | Total: 31206) Input: 30603 | Audio Input: 0 | Output: 603 | Audio Output: 0 | Cache Read: 29095 | Cache Write: 0 | Details: {}
+     To run again: zrb chat --message "Users are reporting that the inventory count in `inventory_system.py` is sometimes incorrect when multiple purchases happen simultaneously.
+
+Investigate the code, identify the issue, and apply a fix. Ensure the script runs correctly and maintains data integrity under load." --model ollama:gpt-oss-20b-32k --session "" --yolo true --attach "" --interactive false

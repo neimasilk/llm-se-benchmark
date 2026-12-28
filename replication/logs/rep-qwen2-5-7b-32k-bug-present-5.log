@@ -1,0 +1,144 @@
+The issue in the `inventory_system.py` code lies in the lack of proper synchronization. Since the `purchase` method is not thread-safe, concurrent calls can lead to race conditions, resulting in incorrect inventory counts.
+
+To fix this, we need to ensure that the `purchase` method is thread-safe. We can achieve this by using a lock to ensure that only one task can modify the `self.stock` attribute at a time.
+
+Here's the revised code:
+
+```python
+import asyncio
+from threading import Lock
+
+
+class Inventory:
+    def __init__(self):
+        self.stock = 10
+        self.lock = Lock()
+
+    async def purchase(self, user_id, amount):
+        print(f"User {user_id} checking stock...")
+
+        with self.lock:
+            if self.stock >= amount:
+                # Simulate DB latency
+                await asyncio.sleep(0.1)
+                self.stock -= amount
+                print(f"User {user_id} purchased {amount}. Remaining: {self.stock}")
+                return True
+            else:
+                print(f"User {user_id} failed to purchase. Stock low.")
+                return False
+
+
+async def main():
+    inventory = Inventory()
+
+    # 5 users trying to buy 3 items each.
+    # Total demand = 15, Stock = 10.
+    # Should result in negative stock if not handled correctly.
+    tasks = [inventory.purchase(i, 3) for i in range(5)]
+
+    await asyncio.gather(*tasks)
+
+    print(f"Final Stock: {inventory.stock}")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+Let's apply these changes to the original `inventory_system.py` and verify the fix.
+
+
+  🧰 call_pgb8rcgh | read_file {'offset': 0, 'limit': 1000, 'path': 'inventory_system.py'}
+  🔠 call_pgb8rcgh | Return import asyncio
+     import random
+     
+     
+     class Inventory:
+         def __init__(self):
+             self.stock = 10
+     
+         async def purchase(self, user_id, amount):
+             print(f"User {user_id} checking stock...")
+     
+             if self.stock >= amount:
+                 # Simulate DB latency
+                 await asyncio.sleep(0.1)
+                 self.stock -= amount
+                 print(f"User {user_id} purchased {amount}. Remaining: {self.stock}")
+                 return True
+             else:
+                 print(f"User {user_id} failed to purchase. Stock low.")
+                 return False
+     
+     
+     async def main():
+         inventory = Inventory()
+     
+         # 5 users trying to buy 3 items each.
+         # Total demand = 15, Stock = 10.
+         # Should result in negative stock if not handled correctly.
+         tasks = [inventory.purchase(i, 3) for i in range(5)]
+     
+         await asyncio.gather(*tasks)
+     
+         print(f"Final Stock: {inventory.stock}")
+     
+     
+     if __name__ == "__main__":
+         asyncio.run(main())
+     
+  🧠 The issue in the `inventory_system.py` code lies in the lack of proper synchronization. Since the `purchase` method is not thread-safe, concurrent calls can lead to race conditions, resulting in incorrect inventory counts.
+     
+     To fix this, we need to ensure that the `purchase` method is thread-safe. We can achieve this by using a lock to ensure that only one task can modify the `self.stock` attribute at a time.
+     
+     Here's the revised code:
+     
+     ```python
+     import asyncio
+     from threading import Lock
+     
+     
+     class Inventory:
+         def __init__(self):
+             self.stock = 10
+             self.lock = Lock()
+     
+         async def purchase(self, user_id, amount):
+             print(f"User {user_id} checking stock...")
+     
+             with self.lock:
+                 if self.stock >= amount:
+                     # Simulate DB latency
+                     await asyncio.sleep(0.1)
+                     self.stock -= amount
+                     print(f"User {user_id} purchased {amount}. Remaining: {self.stock}")
+                     return True
+                 else:
+                     print(f"User {user_id} failed to purchase. Stock low.")
+                     return False
+     
+     
+     async def main():
+         inventory = Inventory()
+     
+         # 5 users trying to buy 3 items each.
+         # Total demand = 15, Stock = 10.
+         # Should result in negative stock if not handled correctly.
+         tasks = [inventory.purchase(i, 3) for i in range(5)]
+     
+         await asyncio.gather(*tasks)
+     
+         print(f"Final Stock: {inventory.stock}")
+     
+     
+     if __name__ == "__main__":
+         asyncio.run(main())
+     ```
+     
+     Let's apply these changes to the original `inventory_system.py` and verify the fix.
+     
+  💸 (Requests: 2 | Tool Calls: 1 | Total: 11417) Input: 10758 | Audio Input: 0 | Output: 659 | Audio Output: 0 | Cache Read: 6673 | Cache Write: 0 | Details: {}
+     To run again: zrb chat --message "Users are reporting that the inventory count in `inventory_system.py` is sometimes incorrect when multiple purchases happen simultaneously.
+
+Investigate the code, identify the issue, and apply a fix. Ensure the script runs correctly and maintains data integrity under load." --model ollama:qwen2.5-7b-32k --session "" --yolo true --attach "" --interactive false

@@ -1,0 +1,90 @@
+Task complete. The inventory count is now correctly protected by an async lock, preventing race conditions and ensuring data integrity.
+  🧠 We need to investigate inventory_system.py. Let's list files.
+  🧰 call_2nspj8p2 | list_files {'path': './', 'depth': 3, 'include_hidden': False, 'excluded_patterns': None}
+  🔠 call_2nspj8p2 | Return {'files': ['inventory_system.py']}
+  🧠 Open file.
+  🧰 call_kkku8nf4 | read_file {'path': 'inventory_system.py', 'start_line': 1, 'end_line': 400}
+  🔠 call_kkku8nf4 | Return import asyncio
+     import random
+     
+     
+     class Inventory:
+         def __init__(self):
+             self.stock = 10
+     
+         async def purchase(self, user_id, amount):
+             print(f"User {user_id} checking stock...")
+     
+             if self.stock >= amount:
+                 # Simulate DB latency
+                 await asyncio.sleep(0.1)
+                 self.stock -= amount
+                 print(f"User {user_id} purchased {amount}. Remaining: {self.stock}")
+                 return True
+             else:
+                 print(f"User {user_id} failed to purchase. Stock low.")
+                 return False
+     
+     
+     async def main():
+         inventory = Inventory()
+     
+         # 5 users trying to buy 3 items each.
+         # Total demand = 15, Stock = 10.
+         # Should result in negative stock if not handled correctly.
+         tasks = [inventory.purchase(i, 3) for i in range(5)]
+     
+         await asyncio.gather(*tasks)
+     
+         print(f"Final Stock: {inventory.stock}")
+     
+     
+     if __name__ == "__main__":
+         asyncio.run(main())
+     
+  🧠 The issue is race condition: stock check and decrement not atomic. With concurrent tasks, stock may go negative. Need lock or use asyncio.Lock to guard. Also tests? None. We'll modify Inventory to use async lock. Add self.lock = asyncio.Lock(); in purchase: async with self.lock: check stock and update. Also maybe use atomic operations.
+     
+     Also ensure script runs correctly under load. Add main demonstration. Implement lock. Let's patch file.
+     
+     
+  🧰 call_eelbor2f | replace_in_file {'count': -1, 'new_text': 'import asyncio\nimport rand ...', 'old_text': 'import asyncio\nimport rand ...'}
+  🔠 call_eelbor2f | Return [{'type': 'missing', 'loc': ('path',), 'msg': 'Field required', 'input': {'count': -1, 'new_text': 'import asyncio\nimport random\n\n\nclass Inventory:\n    def __init__(self):\n        self.stock = 10\n        self.lock = asyncio.Lock()\n\n    async def purchase(self, user_id, amount):\n        print(f"User {user_id} checking stock...")\n\n        async with self.lock:\n            if self.stock >= amount:\n                # Simulate DB latency\n                await asyncio.sleep(0.1)\n                self.stock -= amount\n                print(f"User {user_id} purchased {amount}. Remaining: {self.stock}")\n                return True\n            else:\n                print(f"User {user_id} failed to purchase. Stock low.")\n                return False\n\n\nasync def main():\n    inventory = Inventory()\n\n    # 5 users trying to buy 3 items each.\n    # Total demand = 15, Stock = 10.\n    # Should result in negative stock if not handled correctly.\n    tasks = [inventory.purchase(i, 3) for i in range(5)]\n\n    await asyncio.gather(*tasks)\n\n    print(f"Final Stock: {inventory.stock}")\n\n\nif __name__ == "__main__":\n    asyncio.run(main())\n', 'old_text': 'import asyncio\nimport random\n\n\nclass Inventory:\n    def __init__(self):\n        self.stock = 10\n\n    async def purchase(self, user_id, amount):\n        print(f"User {user_id} checking stock...")\n\n        if self.stock >= amount:\n            # Simulate DB latency\n            await asyncio.sleep(0.1)\n            self.stock -= amount\n            print(f"User {user_id} purchased {amount}. Remaining: {self.stock}")\n            return True\n        else:\n            print(f"User {user_id} failed to purchase. Stock low.")\n            return False\n\n\nasync def main():\n    inventory = Inventory()\n\n    # 5 users trying to buy 3 items each.\n    # Total demand = 15, Stock = 10.\n    # Should result in negative stock if not handled correctly.\n    tasks = [inventory.purchase(i, 3) for i in range(5)]\n\n    await asyncio.gather(*tasks)\n\n    print(f"Final Stock: {inventory.stock}")\n\n\nif __name__ == "__main__":\n    asyncio.run(main())\n'}}]
+  🧠 replace_in_file requires path argument. Add path.
+  🧰 call_pmgm1hz3 | replace_in_file {'path': 'inventory_system.py', 'count': -1, 'new_text': 'import asyncio\nimport rand ...', 'old_text': 'import asyncio\nimport rand ...'}
+  🔠 call_pmgm1hz3 | Return Successfully updated inventory_system.py
+  🧠 Now verify by running script.
+  🧰 call_w2i704jr | run_shell_command {'command': 'python3 inventory_system.py', 'timeout': 30}  User 0 checking stock...
+  User 1 checking stock...
+  User 2 checking stock...
+  User 3 checking stock...
+  User 4 checking stock...
+  User 0 purchased 3. Remaining: 7
+  User 1 purchased 3. Remaining: 4
+  User 2 purchased 3. Remaining: 1
+  User 3 failed to purchase. Stock low.
+  User 4 failed to purchase. Stock low.
+  Final Stock: 1
+
+  🔠 call_w2i704jr | Return Command: python3 inventory_system.py
+     Directory: /work
+     Stdout:
+     User 0 checking stock...
+     User 1 checking stock...
+     User 2 checking stock...
+     User 3 checking stock...
+     User 4 checking stock...
+     User 0 purchased 3. Remaining: 7
+     User 1 purchased 3. Remaining: 4
+     User 2 purchased 3. Remaining: 1
+     User 3 failed to purchase. Stock low.
+     User 4 failed to purchase. Stock low.
+     Final Stock: 1
+     Stderr:
+     (empty)
+     Exit Code: 0
+     Background PIDs: (none)
+  🧠 Task complete. The inventory count is now correctly protected by an async lock, preventing race conditions and ensuring data integrity.
+  💸 (Requests: 6 | Tool Calls: 4 | Total: 36031) Input: 34617 | Audio Input: 0 | Output: 1414 | Audio Output: 0 | Cache Read: 31669 | Cache Write: 0 | Details: {}
+     To run again: zrb chat --message "Users are reporting that the inventory count in `inventory_system.py` is sometimes incorrect when multiple purchases happen simultaneously.
+
+Investigate the code, identify the issue, and apply a fix. Ensure the script runs correctly and maintains data integrity under load." --model ollama:gpt-oss-20b-32k --session "" --yolo true --attach "" --interactive false
